@@ -15,177 +15,112 @@
   --radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08);
   --shadow-lg:0 8px 32px rgba(0,0,0,.18)
 }
-body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--off-white);
-  min-height:100vh;color:var(--text);
-  -webkit-font-smoothing:antialiased;
-}
-
-/* Header */
-.top-bar{
-  background:var(--navy);padding:0 24px;
-  display:flex;align-items:center;gap:12px;height:56px;
-}
+body{font-family:'DM Sans',sans-serif;background:var(--off-white);min-height:100vh;color:var(--text);-webkit-font-smoothing:antialiased}
+.top-bar{background:var(--navy);padding:0 24px;display:flex;align-items:center;gap:12px;height:56px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
-.logo-icon{
-  width:30px;height:30px;
-  background:linear-gradient(135deg,var(--teal),var(--teal-light));
-  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;
-}
-
-/* Progress */
-.progress-wrap{
-  background:#fff;border-bottom:1px solid var(--border);
-  padding:0 24px;
-}
-.progress-inner{
-  max-width:680px;margin:0 auto;
-  display:flex;align-items:center;gap:0;padding:16px 0;
-}
-.progress-step{
-  display:flex;align-items:center;gap:8px;flex:1;
-}
+.logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--teal),var(--teal-light));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.progress-wrap{background:#fff;border-bottom:1px solid var(--border);padding:0 24px}
+.progress-inner{max-width:680px;margin:0 auto;display:flex;align-items:center;padding:16px 0}
+.progress-step{display:flex;align-items:center;gap:8px;flex:1}
 .progress-step:last-child{flex:0}
-.step-circle{
-  width:28px;height:28px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:700;flex-shrink:0;
-  border:2px solid var(--border);color:var(--muted);
-  background:#fff;transition:all .3s;
-}
+.step-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;border:2px solid var(--border);color:var(--muted);background:#fff;transition:all .3s}
 .step-circle.active{border-color:var(--teal);color:var(--teal);background:#e0f5f9}
 .step-circle.done{border-color:var(--green);color:#fff;background:var(--green)}
 .step-label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .step-label.active{color:var(--text)}
 .step-connector{flex:1;height:2px;background:var(--border);margin:0 8px;transition:background .3s}
 .step-connector.done{background:var(--green)}
-
-/* Main content */
 .main{max-width:680px;margin:0 auto;padding:32px 24px 80px}
-
 .step-pane{display:none}
 .step-pane.active{display:block;animation:fadeUp .2s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
 .step-header{margin-bottom:28px}
 .step-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal);margin-bottom:6px}
 .step-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.3px}
 .step-sub{font-size:14px;color:var(--muted);line-height:1.6}
-
-/* Cards */
-.card{
-  background:#fff;border:1px solid var(--border);
-  border-radius:var(--radius);padding:24px;margin-bottom:16px;
-  box-shadow:var(--shadow);
-}
-.card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;
-  display:flex;align-items:center;gap:8px}
-.card-title-icon{width:28px;height:28px;border-radius:7px;background:#e0f5f9;
-  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-
-/* Form */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title-icon{width:28px;height:28px;border-radius:7px;background:#e0f5f9;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .form-row.full{grid-template-columns:1fr}
 @media(max-width:520px){.form-row{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
-.field input,.field select{
-  padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;
-  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
-  transition:all .15s;background:#fff;outline:none;
-}
+.field input,.field select{padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);transition:all .15s;background:#fff;outline:none}
 .field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,138,171,.1)}
 .field-hint{font-size:11px;color:var(--muted);margin-top:-3px}
-
-/* Colour picker row */
 .colour-row{display:flex;align-items:center;gap:10px}
-.colour-swatch{width:36px;height:36px;border-radius:8px;border:2px solid var(--border);cursor:pointer;flex-shrink:0}
-.colour-hex{flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;
-  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text)}
+.colour-swatch{width:36px;height:36px;border-radius:8px;border:2px solid var(--border);cursor:pointer;flex-shrink:0;padding:0}
+.colour-hex{flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-family:'Courier New',Courier,monospace;font-size:14px;font-weight:600;color:var(--text);letter-spacing:.05em;text-transform:uppercase}
 
-/* Stream label rows */
-.stream-row{
-  display:flex;align-items:center;gap:12px;padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
-.stream-row:last-child{border-bottom:none}
-.stream-badge{
-  width:32px;height:32px;border-radius:8px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:14px;
-}
-.stream-label-input{
-  flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;
-  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--text);
-  transition:border-color .15s;outline:none;
-}
-.stream-label-input:focus{border-color:var(--teal)}
-.stream-default{font-size:11px;color:var(--muted);white-space:nowrap}
+/* Count selector buttons */
+.count-selector{display:flex;gap:8px;margin-bottom:24px}
+.count-btn{width:48px;height:48px;border-radius:10px;border:2px solid var(--border);background:#fff;font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center}
+.count-btn:hover{border-color:var(--teal);color:var(--teal)}
+.count-btn.active{border-color:var(--teal);background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(0,138,171,.3)}
 
-/* Buttons */
-.btn-row{display:flex;gap:12px;align-items:center;margin-top:28px}
-.btn-primary{
-  padding:13px 28px;
-  background:linear-gradient(135deg,var(--teal),var(--teal-light));
-  color:#fff;border:none;border-radius:10px;
-  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
-  cursor:pointer;transition:all .18s;
-  box-shadow:0 4px 16px rgba(0,138,171,.25);
-}
-.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
-.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.btn-back{
-  padding:11px 20px;background:transparent;color:var(--muted);
-  border:1.5px solid var(--border);border-radius:10px;
-  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
-}
-.btn-back:hover{border-color:var(--text);color:var(--text)}
-.btn-skip{
-  padding:11px 20px;background:transparent;color:var(--muted);
-  border:none;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;
-  margin-left:auto;
-}
-.btn-skip:hover{color:var(--text)}
+/* Dynamic row items */
+.dynamic-row{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px;background:#fff;transition:border-color .15s}
+.dynamic-row:focus-within{border-color:var(--teal)}
+.row-number{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.row-label-input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--text);background:transparent}
+.row-label-input::placeholder{color:#94a3b8}
 
-.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
-  border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* Icon picker */
+.icon-picker-wrap{position:relative}
+.icon-picker-btn{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--border);background:#f8fafc;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.icon-picker-btn:hover{border-color:var(--teal);background:#e0f5f9}
+.icon-dropdown{position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px;box-shadow:var(--shadow-lg);z-index:100;display:none;width:220px;flex-wrap:wrap;gap:4px}
+.icon-dropdown.open{display:flex}
+.icon-opt{width:36px;height:36px;border-radius:8px;border:none;background:transparent;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s}
+.icon-opt:hover{background:var(--off-white)}
+.icon-opt.selected{background:#e0f5f9}
 
-/* Preview card */
-.preview-card{
-  background:linear-gradient(135deg,var(--navy),#1a3a52);
-  border-radius:12px;padding:20px;color:#fff;margin-bottom:16px;
-  display:flex;align-items:center;gap:14px;
-}
-.preview-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
-  justify-content:center;font-size:20px;flex-shrink:0}
+/* Suggestion chips */
+.suggestions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.suggest-chip{font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:#fff;color:var(--muted);cursor:pointer;transition:all .15s}
+.suggest-chip:hover{border-color:var(--teal);color:var(--teal);background:#f0fafb}
+
+/* Preview */
+.preview-card{background:linear-gradient(135deg,var(--navy),#1a3a52);border-radius:12px;padding:20px;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.preview-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .preview-org{font-size:16px;font-weight:800;margin-bottom:2px}
 .preview-detail{font-size:12px;color:rgba(255,255,255,.6)}
 
-/* Success */
+/* Liaison contacts */
+.liaison-block{padding:16px 0;border-bottom:1px solid var(--border)}
+.liaison-block:last-child{border-bottom:none;padding-bottom:0}
+.liaison-squad-label{font-size:12px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.liaison-squad-dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+
+/* Buttons */
+.btn-row{display:flex;gap:12px;align-items:center;margin-top:28px}
+.btn-primary{padding:13px 28px;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .18s;box-shadow:0 4px 16px rgba(0,138,171,.25)}
+.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-back{padding:11px 20px;background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.btn-back:hover{border-color:var(--text);color:var(--text)}
+.btn-skip{padding:11px 20px;background:transparent;color:var(--muted);border:none;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;margin-left:auto}
+.btn-skip:hover{color:var(--text)}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{padding:12px 14px;border-radius:9px;font-size:13px;font-weight:500;margin-bottom:16px;display:none;align-items:flex-start;gap:8px;line-height:1.5}
+.msg.show{display:flex}
+.msg.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 .success-wrap{text-align:center;padding:40px 20px}
 .success-icon{font-size:56px;margin-bottom:16px}
 .success-title{font-size:26px;font-weight:800;margin-bottom:8px;color:var(--text)}
 .success-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6;max-width:400px;margin-left:auto;margin-right:auto}
-
-.msg{padding:12px 14px;border-radius:9px;font-size:13px;font-weight:500;
-  margin-bottom:16px;display:none;align-items:flex-start;gap:8px;line-height:1.5}
-.msg.show{display:flex}
-.msg.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.tip-box{font-size:12px;color:var(--muted);line-height:1.6;background:var(--off-white);border-radius:8px;padding:10px 12px;margin-top:4px}
 </style>
 </head>
 <body>
 
-<!-- Header -->
 <div class="top-bar">
-  <div class="logo">
-    <div class="logo-icon">⚡</div>
-    Player Appearances
-  </div>
+  <div class="logo"><div class="logo-icon">⚡</div>Player Appearances</div>
   <div style="margin-left:auto;font-size:12px;color:rgba(255,255,255,.5)" id="userEmailDisplay"></div>
 </div>
 
-<!-- Progress bar -->
 <div class="progress-wrap">
   <div class="progress-inner">
     <div class="progress-step">
@@ -211,19 +146,15 @@ body{
 </div>
 
 <div class="main">
+  <div class="msg error" id="msgError"><span>⚠️</span><span id="msgErrorText"></span></div>
 
-  <div class="msg error" id="msgError">
-    <span>⚠️</span><span id="msgErrorText"></span>
-  </div>
-
-  <!-- ── STEP 1: Organisation details ── -->
+  <!-- ── STEP 1: Organisation ── -->
   <div class="step-pane active" id="step1">
     <div class="step-header">
       <div class="step-num">Step 1 of 4</div>
       <div class="step-title">Tell us about your organisation</div>
-      <div class="step-sub">This sets up your workspace. You can change everything later in Settings.</div>
+      <div class="step-sub">This sets up your workspace. Everything can be changed later in Settings.</div>
     </div>
-
     <div class="card">
       <div class="card-title"><div class="card-title-icon">🏛️</div>Organisation Details</div>
       <div class="form-row full">
@@ -242,6 +173,8 @@ body{
             <option value="NBL">NBL</option>
             <option value="A-League">A-League</option>
             <option value="Cricket">Cricket</option>
+            <option value="Rugby Union">Rugby Union</option>
+            <option value="Netball">Netball</option>
             <option value="Other">Other</option>
           </select>
         </div>
@@ -260,8 +193,8 @@ body{
           <label>Primary colour</label>
           <div class="colour-row">
             <input type="color" id="primaryColourPicker" class="colour-swatch" value="#008aab"
-              oninput="document.getElementById('primaryColourHex').value=this.value;updatePreview()">
-            <input type="text" id="primaryColourHex" class="colour-hex" value="#008aab" maxlength="7"
+              oninput="document.getElementById('primaryColourHex').value=this.value.toUpperCase();updatePreview()">
+            <input type="text" id="primaryColourHex" class="colour-hex" value="#008AAB" maxlength="7"
               oninput="syncColour('primaryColourPicker',this.value)">
           </div>
         </div>
@@ -269,15 +202,13 @@ body{
           <label>Secondary colour</label>
           <div class="colour-row">
             <input type="color" id="secondaryColourPicker" class="colour-swatch" value="#0d1b2a"
-              oninput="document.getElementById('secondaryColourHex').value=this.value;updatePreview()">
-            <input type="text" id="secondaryColourHex" class="colour-hex" value="#0d1b2a" maxlength="7"
+              oninput="document.getElementById('secondaryColourHex').value=this.value.toUpperCase();updatePreview()">
+            <input type="text" id="secondaryColourHex" class="colour-hex" value="#0D1B2A" maxlength="7"
               oninput="syncColour('secondaryColourPicker',this.value)">
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Live preview -->
     <div class="preview-card" id="orgPreview">
       <div class="preview-icon" id="previewIcon" style="background:#008aab">⚡</div>
       <div>
@@ -285,7 +216,6 @@ body{
         <div class="preview-detail">Player Appearances · Admin</div>
       </div>
     </div>
-
     <div class="btn-row">
       <button class="btn-primary" onclick="goStep(2)">Continue →</button>
     </div>
@@ -296,45 +226,53 @@ body{
     <div class="step-header">
       <div class="step-num">Step 2 of 4</div>
       <div class="step-title">Set up your squads</div>
-      <div class="step-sub">Name your squads — most clubs have a Men's and Women's team. You can add more later.</div>
+      <div class="step-sub">How many squads does your organisation have? Give each one a name.</div>
     </div>
-
     <div class="card">
-      <div class="card-title"><div class="card-title-icon">👥</div>Squad Labels</div>
-      <div class="form-row">
-        <div class="field">
-          <label>Squad A label</label>
-          <input type="text" id="squadALabel" value="Men's" placeholder="e.g. Men's, AFL, First Grade">
-          <div class="field-hint">Your primary / main squad</div>
-        </div>
-        <div class="field">
-          <label>Squad B label</label>
-          <input type="text" id="squadBLabel" value="Women's" placeholder="e.g. Women's, AFLW, Reserve">
-          <div class="field-hint">Your secondary squad</div>
-        </div>
+      <div class="card-title"><div class="card-title-icon">👥</div>Number of Squads</div>
+      <div class="count-selector">
+        <button class="count-btn active" onclick="setSquadCount(1,this)">1</button>
+        <button class="count-btn" onclick="setSquadCount(2,this)">2</button>
+        <button class="count-btn" onclick="setSquadCount(3,this)">3</button>
+        <button class="count-btn" onclick="setSquadCount(4,this)">4</button>
       </div>
+
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Suggestions</div>
+      <div class="suggestions" id="squadSuggestions">
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Men\'s')">Men's</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Women\'s')">Women's</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'AFL')">AFL</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'AFLW')">AFLW</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'First Grade')">First Grade</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Reserve Grade')">Reserve Grade</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Under 20s')">Under 20s</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Under 18s')">Under 18s</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Academy')">Academy</span>
+        <span class="suggest-chip" onclick="fillSquadSuggest(this,'Development')">Development</span>
+      </div>
+
+      <div id="squadRows"></div>
     </div>
 
     <div class="card">
       <div class="card-title"><div class="card-title-icon">📋</div>Contract Types</div>
       <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">
-        What do you call your player contract types? In AFL these are typically ASA (Full) and CBA (Appearance Only).
-        Name them to match your sport.
+        What do you call your player contract types? In AFL these are ASA (full) and CBA (appearance only). Name them to match your sport.
       </div>
       <div class="form-row">
         <div class="field">
           <label>Full contract label</label>
-          <input type="text" id="contractFullLabel" value="Full ASA" placeholder="e.g. Full ASA, Full Contract">
+          <input type="text" id="contractFullLabel" placeholder="e.g. Full ASA, Full Contract">
         </div>
         <div class="field">
           <label>Appearance only label</label>
-          <input type="text" id="contractAppLabel" value="Appearance Only" placeholder="e.g. CBA, Appearance Only">
+          <input type="text" id="contractAppLabel" placeholder="e.g. CBA, Appearance Only">
         </div>
       </div>
       <div class="form-row full">
         <div class="field">
           <label>Balance field label</label>
-          <input type="text" id="balanceLabel" value="Contract Balance (%)" placeholder="e.g. ASA Balance, Contract %">
+          <input type="text" id="balanceLabel" placeholder="e.g. ASA Balance, Contract Balance (%)">
           <div class="field-hint">What you call the remaining usage percentage for each player</div>
         </div>
       </div>
@@ -346,47 +284,39 @@ body{
     </div>
   </div>
 
-  <!-- ── STEP 3: Request streams ── -->
+  <!-- ── STEP 3: Request Streams ── -->
   <div class="step-pane" id="step3">
     <div class="step-header">
       <div class="step-num">Step 3 of 4</div>
-      <div class="step-title">Name your request streams</div>
-      <div class="step-sub">
-        Player appearance requests are organised into streams — each with its own approver.
-        Name them to match how your organisation works.
-      </div>
+      <div class="step-title">Set up your request streams</div>
+      <div class="step-sub">Appearance requests are organised into streams — each with its own approver. How many streams do you need?</div>
     </div>
-
     <div class="card">
-      <div class="card-title"><div class="card-title-icon">🔀</div>Request Streams</div>
-
-      <div class="stream-row">
-        <div class="stream-badge" style="background:#eff6ff">🛒</div>
-        <div style="flex:1">
-          <input class="stream-label-input" id="streamALabel" value="Retail" placeholder="Stream A name">
-        </div>
-        <div class="stream-default">Stream A</div>
+      <div class="card-title"><div class="card-title-icon">🔀</div>Number of Streams</div>
+      <div class="count-selector">
+        <button class="count-btn active" onclick="setStreamCount(1,this)">1</button>
+        <button class="count-btn" onclick="setStreamCount(2,this)">2</button>
+        <button class="count-btn" onclick="setStreamCount(3,this)">3</button>
       </div>
 
-      <div class="stream-row">
-        <div class="stream-badge" style="background:#f0fdf4">💼</div>
-        <div style="flex:1">
-          <input class="stream-label-input" id="streamBLabel" value="Commercial" placeholder="Stream B name">
-        </div>
-        <div class="stream-default">Stream B</div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px">Suggestions</div>
+      <div class="suggestions">
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Retail')">Retail</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Commercial')">Commercial</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Community')">Community</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Partnerships')">Partnerships</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Marketing')">Marketing</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Media')">Media</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Sponsorship')">Sponsorship</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Events')">Events</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'Foundation')">Foundation</span>
+        <span class="suggest-chip" onclick="fillStreamSuggest(this,'PCL')">PCL</span>
       </div>
 
-      <div class="stream-row">
-        <div class="stream-badge" style="background:#f5f3ff">✨</div>
-        <div style="flex:1">
-          <input class="stream-label-input" id="streamCLabel" value="Community" placeholder="Stream C name">
-        </div>
-        <div class="stream-default">Stream C</div>
-      </div>
+      <div id="streamRows"></div>
 
-      <div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6;background:var(--off-white);border-radius:8px;padding:10px 12px">
-        💡 You can leave unused streams blank — only active streams will appear in the app.
-        Approvers are assigned per stream in User Management.
+      <div class="tip-box" style="margin-top:12px">
+        💡 Approvers are assigned per stream in User Management after setup.
       </div>
     </div>
 
@@ -400,46 +330,19 @@ body{
   <div class="step-pane" id="step4">
     <div class="step-header">
       <div class="step-num">Step 4 of 4</div>
-      <div class="step-title">Football department contacts</div>
-      <div class="step-sub">
-        Who does the app email when a request is approved and needs player confirmation?
-        You can set these per-request later too.
-      </div>
+      <div class="step-title">Sport department contacts</div>
+      <div class="step-sub">Who does the app email when a request is approved and needs player confirmation? You can skip this and set it up later in Settings.</div>
     </div>
-
     <div class="card">
       <div class="card-title"><div class="card-title-icon">📧</div>Liaison Contacts</div>
-      <div class="form-row">
-        <div class="field">
-          <label id="liaisonANameLabel">Squad A contact name</label>
-          <input type="text" id="liaisonAName" placeholder="e.g. Trent">
-        </div>
-        <div class="field">
-          <label id="liaisonAEmailLabel">Squad A contact email</label>
-          <input type="email" id="liaisonAEmail" placeholder="trent@yourclub.com">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="field">
-          <label id="liaisonBNameLabel">Squad B contact name</label>
-          <input type="text" id="liaisonBName" placeholder="e.g. Rachael">
-        </div>
-        <div class="field">
-          <label id="liaisonBEmailLabel">Squad B contact email</label>
-          <input type="email" id="liaisonBEmail" placeholder="rachael@yourclub.com">
-        </div>
-      </div>
-      <div style="font-size:12px;color:var(--muted);line-height:1.6;background:var(--off-white);border-radius:8px;padding:10px 12px;margin-top:4px">
+      <div id="liaisonBlocks"></div>
+      <div class="tip-box">
         💡 These are the people who confirm player availability once a request is internally approved.
-        You can skip this and set them up later in Settings.
       </div>
     </div>
-
     <div class="btn-row">
       <button class="btn-back" onclick="goStep(3)">← Back</button>
-      <button class="btn-primary" id="finishBtn" onclick="finishOnboarding()">
-        Finish Setup →
-      </button>
+      <button class="btn-primary" id="finishBtn" onclick="finishOnboarding()">Finish Setup →</button>
       <button class="btn-skip" onclick="finishOnboarding(true)">Skip for now</button>
     </div>
   </div>
@@ -449,18 +352,17 @@ body{
     <div class="success-wrap">
       <div class="success-icon">🎉</div>
       <div class="success-title">You're all set!</div>
-      <div class="success-sub">
-        Your organisation has been created. Head into the app to add your players,
-        set up availability, and start managing appearance requests.
-      </div>
-      <button class="btn-primary" style="width:auto;padding:14px 32px"
-        onclick="window.location.href='app.html'">
+      <div class="success-sub">Your organisation has been created. Head into the app to add your players, set up availability, and start managing appearance requests.</div>
+      <button class="btn-primary" style="width:auto;padding:14px 32px" onclick="window.location.href='app.html'">
         Go to Player Appearances →
       </button>
     </div>
   </div>
 
 </div>
+
+<!-- Icon picker dropdown (shared) -->
+<div class="icon-dropdown" id="iconDropdown"></div>
 
 <script>
 const SUPABASE_URL = 'https://gcaanpxwhtadekwdfutu.supabase.co'
@@ -470,34 +372,31 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 
 var currentStep = 1
 var currentUser = null
-var orgData = {}
+var squadCount = 1
+var streamCount = 1
+var activeIconBtn = null
+
+const SQUAD_COLOURS = ['#008aab','#64748b','#8b5cf6','#f59e0b']
+const STREAM_ICONS = ['🛒','💼','🤝','⭐','📣','🎯','🎪','📸','💡','🏆','🌟','❤️','🔥','🎨','📊','🏅','🎭','💰','🌐','🎤']
+const STREAM_COLOURS = ['#eff6ff','#f0fdf4','#f5f3ff']
 
 // ── Auth check ────────────────────────────────────────────
 async function init() {
   const { data: { session } } = await sb.auth.getSession()
   if (!session) { window.location.href = 'index.html'; return }
   currentUser = session.user
-
-  // Check if already has org — redirect to app
   const { data: profile } = await sb.from('profiles').select('org_id').eq('id', currentUser.id).single()
   if (profile && profile.org_id) { window.location.href = 'app.html'; return }
-
-  // Show email
   const emailEl = document.getElementById('userEmailDisplay')
   if (emailEl) emailEl.textContent = currentUser.email
-
-  // Pre-fill from signup metadata
   const meta = currentUser.user_metadata || {}
   if (meta.org_name) document.getElementById('orgName').value = meta.org_name
-  if (meta.full_name) {}
-
-  // Also check localStorage fallback
   const pendingOrg = localStorage.getItem('pa_pending_org')
   if (pendingOrg && !meta.org_name) document.getElementById('orgName').value = pendingOrg
-
-  // Live preview
   document.getElementById('orgName').addEventListener('input', updatePreview)
   updatePreview()
+  setSquadCount(2, document.querySelectorAll('.count-btn')[1])
+  setStreamCount(2, null)
 }
 init()
 
@@ -508,53 +407,180 @@ function updatePreview() {
   document.getElementById('previewName').textContent = name
   document.getElementById('previewIcon').style.background = colour
 }
-
 function syncColour(pickerId, hex) {
-  if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+  hex = hex.replace(/[Oo]/g, '0').toUpperCase()
+  if (!hex.startsWith('#')) hex = '#' + hex
+  if (/^#[0-9A-F]{6}$/.test(hex)) {
     document.getElementById(pickerId).value = hex
     updatePreview()
   }
 }
 
+// ── Squad count & rows ────────────────────────────────────
+function setSquadCount(n, btn) {
+  squadCount = n
+  document.querySelectorAll('#step2 .count-btn').forEach(b => b.classList.remove('active'))
+  if (btn) btn.classList.add('active')
+  else document.querySelectorAll('#step2 .count-btn')[n-1].classList.add('active')
+  renderSquadRows()
+}
+function renderSquadRows() {
+  const container = document.getElementById('squadRows')
+  let html = ''
+  for (let i = 1; i <= squadCount; i++) {
+    const existing = document.getElementById('squadLabel' + i)
+    const val = existing ? existing.value : ''
+    html += `<div class="dynamic-row">
+      <div class="row-number" style="background:${SQUAD_COLOURS[i-1]}">${i}</div>
+      <input class="row-label-input" id="squadLabel${i}" value="${val}" placeholder="Squad ${i} name, e.g. Men's">
+    </div>`
+  }
+  container.innerHTML = html
+}
+function fillSquadSuggest(chip, value) {
+  // Fill next empty squad input
+  for (let i = 1; i <= squadCount; i++) {
+    const inp = document.getElementById('squadLabel' + i)
+    if (inp && !inp.value.trim()) {
+      inp.value = value
+      chip.style.opacity = '.4'
+      chip.style.pointerEvents = 'none'
+      return
+    }
+  }
+}
+
+// ── Stream count & rows ────────────────────────────────────
+function setStreamCount(n, btn) {
+  streamCount = n
+  document.querySelectorAll('#step3 .count-btn').forEach(b => b.classList.remove('active'))
+  if (btn) btn.classList.add('active')
+  else if (document.querySelectorAll('#step3 .count-btn')[n-1])
+    document.querySelectorAll('#step3 .count-btn')[n-1].classList.add('active')
+  renderStreamRows()
+}
+function renderStreamRows() {
+  const container = document.getElementById('streamRows')
+  let html = ''
+  for (let i = 1; i <= streamCount; i++) {
+    const existingLabel = document.getElementById('streamLabel' + i)
+    const existingIcon = document.getElementById('streamIcon' + i)
+    const val = existingLabel ? existingLabel.value : ''
+    const icon = existingIcon ? existingIcon.value : STREAM_ICONS[0]
+    html += `<div class="dynamic-row" style="background:${STREAM_COLOURS[i-1]||'#fff'}">
+      <div class="icon-picker-wrap">
+        <button type="button" class="icon-picker-btn" onclick="openIconPicker(event,${i})" id="iconBtn${i}">${icon}</button>
+        <input type="hidden" id="streamIcon${i}" value="${icon}">
+      </div>
+      <input class="row-label-input" id="streamLabel${i}" value="${val}" placeholder="Stream ${i} name, e.g. Retail">
+    </div>`
+  }
+  container.innerHTML = html
+  // Rebuild icon dropdown options
+  const dd = document.getElementById('iconDropdown')
+  dd.innerHTML = STREAM_ICONS.map(ic =>
+    `<button class="icon-opt" onclick="selectIcon('${ic}')">${ic}</button>`
+  ).join('')
+}
+function fillStreamSuggest(chip, value) {
+  for (let i = 1; i <= streamCount; i++) {
+    const inp = document.getElementById('streamLabel' + i)
+    if (inp && !inp.value.trim()) {
+      inp.value = value
+      chip.style.opacity = '.4'
+      chip.style.pointerEvents = 'none'
+      return
+    }
+  }
+}
+function openIconPicker(e, streamIdx) {
+  e.stopPropagation()
+  const btn = document.getElementById('iconBtn' + streamIdx)
+  const dd = document.getElementById('iconDropdown')
+  activeIconBtn = streamIdx
+  // Highlight current selection
+  const current = document.getElementById('streamIcon' + streamIdx).value
+  dd.querySelectorAll('.icon-opt').forEach(o => {
+    o.classList.toggle('selected', o.textContent === current)
+    o.onclick = () => selectIcon(o.textContent)
+  })
+  const rect = btn.getBoundingClientRect()
+  dd.style.top = (rect.bottom + window.scrollY + 4) + 'px'
+  dd.style.left = rect.left + 'px'
+  dd.style.position = 'absolute'
+  dd.classList.add('open')
+}
+function selectIcon(icon) {
+  if (!activeIconBtn) return
+  document.getElementById('iconBtn' + activeIconBtn).textContent = icon
+  document.getElementById('streamIcon' + activeIconBtn).value = icon
+  document.getElementById('iconDropdown').classList.remove('open')
+  activeIconBtn = null
+}
+document.addEventListener('click', () => {
+  document.getElementById('iconDropdown').classList.remove('open')
+  activeIconBtn = null
+})
+
+// ── Liaison blocks ────────────────────────────────────────
+function renderLiaisonBlocks() {
+  const container = document.getElementById('liaisonBlocks')
+  let html = ''
+  for (let i = 1; i <= squadCount; i++) {
+    const squadLabel = (document.getElementById('squadLabel' + i) || {}).value || ('Squad ' + i)
+    html += `<div class="liaison-block">
+      <div class="liaison-squad-label">
+        <div class="liaison-squad-dot" style="background:${SQUAD_COLOURS[i-1]}"></div>
+        ${squadLabel}
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Contact name</label>
+          <input type="text" id="liaisonName${i}" placeholder="e.g. Trent">
+        </div>
+        <div class="field">
+          <label>Contact email</label>
+          <input type="email" id="liaisonEmail${i}" placeholder="trent@yourclub.com">
+        </div>
+      </div>
+    </div>`
+  }
+  container.innerHTML = html
+}
+
 // ── Step navigation ───────────────────────────────────────
 function goStep(n) {
-  // Validate current step before advancing
   if (n > currentStep && !validateStep(currentStep)) return
-
-  // Update progress UI
   for (let i = 1; i <= 4; i++) {
     const circle = document.getElementById('sc' + i)
     const label = document.getElementById('sl' + i)
     const conn = document.getElementById('conn' + i)
-    if (circle) {
-      circle.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '')
-      circle.textContent = i < n ? '✓' : i
-    }
+    if (circle) { circle.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : ''); circle.textContent = i < n ? '✓' : i }
     if (label) label.className = 'step-label' + (i === n ? ' active' : '')
     if (conn) conn.className = 'step-connector' + (i < n ? ' done' : '')
   }
-
-  // Update liaison labels based on squad names
-  if (n === 4) {
-    const squadA = document.getElementById('squadALabel').value || 'Squad A'
-    const squadB = document.getElementById('squadBLabel').value || 'Squad B'
-    document.getElementById('liaisonANameLabel').textContent = squadA + ' contact name'
-    document.getElementById('liaisonAEmailLabel').textContent = squadA + ' contact email'
-    document.getElementById('liaisonBNameLabel').textContent = squadB + ' contact name'
-    document.getElementById('liaisonBEmailLabel').textContent = squadB + ' contact email'
-  }
-
+  if (n === 4) renderLiaisonBlocks()
   document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'))
   document.getElementById('step' + n).classList.add('active')
   currentStep = n
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
-
 function validateStep(n) {
   clearMsg()
   if (n === 1) {
-    const name = document.getElementById('orgName').value.trim()
-    if (!name) { showError('Please enter your organisation name.'); return false }
+    if (!document.getElementById('orgName').value.trim()) { showError('Please enter your organisation name.'); return false }
+  }
+  if (n === 2) {
+    for (let i = 1; i <= squadCount; i++) {
+      const inp = document.getElementById('squadLabel' + i)
+      if (!inp || !inp.value.trim()) { showError('Please name all your squads.'); return false }
+    }
+  }
+  if (n === 3) {
+    for (let i = 1; i <= streamCount; i++) {
+      const inp = document.getElementById('streamLabel' + i)
+      if (!inp || !inp.value.trim()) { showError('Please name all your streams.'); return false }
+    }
   }
   return true
 }
@@ -562,92 +588,93 @@ function validateStep(n) {
 // ── Finish onboarding ─────────────────────────────────────
 async function finishOnboarding(skip = false) {
   if (!skip && !validateStep(4)) return
-
   const btn = document.getElementById('finishBtn')
   btn.disabled = true
   btn.innerHTML = '<span class="spinner"></span>Setting up...'
-
   try {
     const orgName = document.getElementById('orgName').value.trim()
-    const sport = document.getElementById('orgSport').value
-    const country = document.getElementById('orgCountry').value
-    const primaryColour = document.getElementById('primaryColourPicker').value
-    const secondaryColour = document.getElementById('secondaryColourPicker').value
+    const slug = orgName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36)
 
-    // Generate slug from org name
-    const slug = orgName.toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
-      + '-' + Date.now().toString(36)
+    // Build squads array
+    const squads = []
+    for (let i = 1; i <= squadCount; i++) {
+      squads.push({ index: i, label: document.getElementById('squadLabel' + i).value.trim() })
+    }
+    // Build streams array
+    const streams = []
+    for (let i = 1; i <= streamCount; i++) {
+      streams.push({
+        index: i,
+        label: document.getElementById('streamLabel' + i).value.trim(),
+        icon: document.getElementById('streamIcon' + i).value
+      })
+    }
 
     // 1. Create organisation
-    const { data: org, error: orgError } = await sb
-      .from('organisations')
-      .insert({
-        name: orgName,
-        slug,
-        sport,
-        country,
-        primary_colour: primaryColour,
-        secondary_colour: secondaryColour,
-      })
-      .select()
-      .single()
-
+    const { data: org, error: orgError } = await sb.from('organisations').insert({
+      name: orgName,
+      slug,
+      sport: document.getElementById('orgSport').value,
+      country: document.getElementById('orgCountry').value,
+      primary_colour: document.getElementById('primaryColourPicker').value,
+      secondary_colour: document.getElementById('secondaryColourPicker').value,
+    }).select().single()
     if (orgError) throw orgError
 
     // 2. Create org settings
-    const { error: settingsError } = await sb
-      .from('org_settings')
-      .insert({
-        org_id: org.id,
-        squad_a_label: document.getElementById('squadALabel').value || "Men's",
-        squad_b_label: document.getElementById('squadBLabel').value || "Women's",
-        stream_a_label: document.getElementById('streamALabel').value || 'Retail',
-        stream_b_label: document.getElementById('streamBLabel').value || 'Commercial',
-        stream_c_label: document.getElementById('streamCLabel').value || 'Community',
-        contract_type_a_label: document.getElementById('contractFullLabel').value || 'Full Contract',
-        contract_type_b_label: document.getElementById('contractAppLabel').value || 'Appearance Only',
-        balance_label: document.getElementById('balanceLabel').value || 'Contract Balance (%)',
-        liaison_squad_a_name: document.getElementById('liaisonAName').value.trim() || null,
-        liaison_squad_a_email: document.getElementById('liaisonAEmail').value.trim() || null,
-        liaison_squad_b_name: document.getElementById('liaisonBName').value.trim() || null,
-        liaison_squad_b_email: document.getElementById('liaisonBEmail').value.trim() || null,
-      })
-
+    // Map squads and streams into the settings columns
+    const settingsPayload = {
+      org_id: org.id,
+      contract_type_a_label: document.getElementById('contractFullLabel').value || 'Full Contract',
+      contract_type_b_label: document.getElementById('contractAppLabel').value || 'Appearance Only',
+      balance_label: document.getElementById('balanceLabel').value || 'Contract Balance (%)',
+      squad_a_label: squads[0] ? squads[0].label : "Squad 1",
+      squad_b_label: squads[1] ? squads[1].label : null,
+      stream_a_label: streams[0] ? streams[0].label : null,
+      stream_b_label: streams[1] ? streams[1].label : null,
+      stream_c_label: streams[2] ? streams[2].label : null,
+    }
+    // Add liaison contacts per squad
+    if (!skip) {
+      for (let i = 1; i <= squadCount; i++) {
+        const nameEl = document.getElementById('liaisonName' + i)
+        const emailEl = document.getElementById('liaisonEmail' + i)
+        if (i === 1) {
+          settingsPayload.liaison_squad_a_name = nameEl ? nameEl.value.trim() || null : null
+          settingsPayload.liaison_squad_a_email = emailEl ? emailEl.value.trim() || null : null
+        } else if (i === 2) {
+          settingsPayload.liaison_squad_b_name = nameEl ? nameEl.value.trim() || null : null
+          settingsPayload.liaison_squad_b_email = emailEl ? emailEl.value.trim() || null : null
+        }
+      }
+    }
+    const { error: settingsError } = await sb.from('org_settings').insert(settingsPayload)
     if (settingsError) throw settingsError
 
-    // 3. Create admin profile for current user
+    // 3. Create admin profile
     const meta = currentUser.user_metadata || {}
     const fullName = meta.full_name || localStorage.getItem('pa_pending_name') || currentUser.email
-
-    const { error: profileError } = await sb
-      .from('profiles')
-      .insert({
-        id: currentUser.id,
-        org_id: org.id,
-        full_name: fullName,
-        email: currentUser.email,
-        role: 'admin',
-      })
-
+    const { error: profileError } = await sb.from('profiles').insert({
+      id: currentUser.id,
+      org_id: org.id,
+      full_name: fullName,
+      email: currentUser.email,
+      role: 'admin',
+    })
     if (profileError) throw profileError
 
-    // Clean up localStorage
     localStorage.removeItem('pa_pending_org')
     localStorage.removeItem('pa_pending_name')
 
     // Show done
     document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'))
     document.getElementById('stepDone').classList.add('active')
-    // Update progress to all done
     for (let i = 1; i <= 4; i++) {
       const c = document.getElementById('sc' + i)
       if (c) { c.className = 'step-circle done'; c.textContent = '✓' }
       const conn = document.getElementById('conn' + i)
       if (conn) conn.className = 'step-connector done'
     }
-
   } catch (err) {
     console.error(err)
     showError('Something went wrong: ' + (err.message || 'Please try again.'))
@@ -657,14 +684,11 @@ async function finishOnboarding(skip = false) {
 }
 
 function showError(msg) {
-  const el = document.getElementById('msgError')
   document.getElementById('msgErrorText').textContent = msg
-  el.classList.add('show')
+  document.getElementById('msgError').classList.add('show')
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
-function clearMsg() {
-  document.getElementById('msgError').classList.remove('show')
-}
+function clearMsg() { document.getElementById('msgError').classList.remove('show') }
 </script>
 </body>
 </html>
