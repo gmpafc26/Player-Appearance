@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Appearances — Accept Invite</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2a;--teal:#008aab;--teal-light:#00b4d8;
+  --white:#fff;--off-white:#f4f6f8;--border:#e2e8f0;
+  --text:#1a2636;--muted:#64748b;--red:#dc2626;--green:#16a34a;
+  --shadow-lg:0 8px 32px rgba(0,0,0,.18)
+}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--navy);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;position:relative;overflow:hidden;
+}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(0,138,171,.15) 0%,transparent 60%),
+    radial-gradient(ellipse at 70% 30%,rgba(0,180,216,.08) 0%,transparent 50%);
+  pointer-events:none}
+.page-wrap{width:100%;max-width:440px;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:32px}
+.logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 4px 16px rgba(0,138,171,.4)}
+.logo-text{font-size:22px;font-weight:800;color:#fff;letter-spacing:-.4px}
+.logo-text span{color:var(--teal-light)}
+.card{background:rgba(255,255,255,.97);border-radius:18px;padding:36px;box-shadow:var(--shadow-lg)}
+.org-banner{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;border-radius:10px;margin-bottom:24px;
+  background:var(--navy);color:#fff;
+}
+.org-banner-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;flex-shrink:0}
+.org-banner-name{font-weight:700;font-size:14px}
+.org-banner-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.form-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.5px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  transition:all .15s;background:#fff;outline:none}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,138,171,.1)}
+.field input:disabled{background:var(--off-white);color:var(--muted)}
+.btn-primary{width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  color:#fff;border:none;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .18s;
+  box-shadow:0 4px 16px rgba(0,138,171,.3)}
+.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.msg{padding:12px 14px;border-radius:9px;font-size:13px;font-weight:500;
+  margin-bottom:16px;display:none;align-items:flex-start;gap:8px;line-height:1.5}
+.msg.show{display:flex}
+.msg.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite;display:inline-block;
+  vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.role-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  padding:4px 10px;border-radius:20px;background:#e0f5f9;color:var(--teal)}
+.success-wrap{text-align:center;padding:20px 0}
+.success-icon{font-size:48px;margin-bottom:14px}
+.success-title{font-size:20px;font-weight:800;margin-bottom:8px;color:var(--text)}
+.success-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.6}
+.invalid-wrap{text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">Player <span>Appearances</span></div>
+  </div>
+
+  <div class="card">
+    <div class="msg error" id="msgError"><span>⚠️</span><span id="msgErrorText"></span></div>
+    <div class="msg info" id="msgInfo"><span>ℹ️</span><span id="msgInfoText"></span></div>
+
+    <!-- Loading state -->
+    <div id="stateLoading" style="text-align:center;padding:32px 0">
+      <div class="spinner" style="width:28px;height:28px;border-color:rgba(0,138,171,.2);border-top-color:var(--teal)"></div>
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">Loading your invite...</div>
+    </div>
+
+    <!-- Invalid invite -->
+    <div id="stateInvalid" style="display:none">
+      <div class="invalid-wrap">
+        <div style="font-size:48px;margin-bottom:14px">❌</div>
+        <div class="form-title" style="text-align:center">Invite not found</div>
+        <div class="form-sub" style="text-align:center">
+          This invite link is invalid or has expired. Please ask your admin to send a new invite.
+        </div>
+        <button class="btn-primary" style="margin-top:8px" onclick="window.location.href='index.html'">
+          Go to Sign In
+        </button>
+      </div>
+    </div>
+
+    <!-- Accept invite form -->
+    <div id="stateAccept" style="display:none">
+      <div class="org-banner" id="orgBanner">
+        <div class="org-banner-icon" id="orgBannerIcon">🏛️</div>
+        <div>
+          <div class="org-banner-name" id="orgBannerName">Loading...</div>
+          <div class="org-banner-sub">You've been invited to join this organisation</div>
+        </div>
+      </div>
+
+      <div class="form-title">Accept your invite</div>
+      <div class="form-sub">
+        You've been invited as <span id="roleBadge" class="role-badge">Viewer</span>.
+        Create your account to get started.
+      </div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="inviteEmail" disabled>
+      </div>
+      <div class="field">
+        <label>Your full name *</label>
+        <input type="text" id="inviteName" placeholder="e.g. Jane Smith">
+      </div>
+      <div class="field">
+        <label>Create a password *</label>
+        <input type="password" id="invitePassword" placeholder="Min. 8 characters">
+      </div>
+
+      <button class="btn-primary" id="acceptBtn" onclick="doAccept()">
+        Accept Invite & Create Account →
+      </button>
+    </div>
+
+    <!-- Already have account -->
+    <div id="stateLogin" style="display:none">
+      <div class="org-banner" id="orgBanner2">
+        <div class="org-banner-icon" id="orgBannerIcon2">🏛️</div>
+        <div>
+          <div class="org-banner-name" id="orgBannerName2">Loading...</div>
+          <div class="org-banner-sub">You've been invited to join this organisation</div>
+        </div>
+      </div>
+
+      <div class="form-title">Sign in to accept</div>
+      <div class="form-sub">You already have an account. Sign in to accept the invite.</div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" disabled>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')doLoginAccept()">
+      </div>
+
+      <button class="btn-primary" id="loginAcceptBtn" onclick="doLoginAccept()">
+        Sign In & Accept Invite →
+      </button>
+    </div>
+
+    <!-- Success -->
+    <div id="stateSuccess" style="display:none">
+      <div class="success-wrap">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">You're in!</div>
+        <div class="success-sub">
+          Your account has been created and you've joined <strong id="successOrgName"></strong>.
+          Head into the app to get started.
+        </div>
+        <button class="btn-primary" style="width:auto;padding:13px 28px"
+          onclick="window.location.href='app.html'">
+          Go to Player Appearances →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://gcaanpxwhtadekwdfutu.supabase.co'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjYWFucHh3aHRhZGVrd2RmdXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzNzk5ODMsImV4cCI6MjA5NTk1NTk4M30.D1EZgWYkFY1FHF4GgSFofo4L4jNJ1Om6vVbyURFD560'
+const { createClient } = supabase
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+var inviteRecord = null
+var orgRecord = null
+
+async function init() {
+  // Get token from URL
+  const params = new URLSearchParams(window.location.search)
+  const token = params.get('token')
+
+  if (!token) { showState('invalid'); return }
+
+  // Look up invite
+  const { data: invite, error } = await sb
+    .from('invites')
+    .select('*, organisations(id, name, primary_colour, secondary_colour)')
+    .eq('token', token)
+    .is('accepted_at', null)
+    .gt('expires_at', new Date().toISOString())
+    .single()
+
+  if (error || !invite) { showState('invalid'); return }
+
+  inviteRecord = invite
+  orgRecord = invite.organisations
+
+  // Populate org banner
+  const orgName = orgRecord.name
+  const orgColour = orgRecord.primary_colour || '#008aab'
+  ;['orgBannerIcon', 'orgBannerIcon2'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.style.background = orgColour
+  })
+  ;['orgBannerName', 'orgBannerName2'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.textContent = orgName
+  })
+
+  // Role badge
+  const roleLabels = {
+    admin: '🔴 Admin',
+    approver_a: '🟢 Approver',
+    approver_b: '🟢 Approver',
+    approver_c: '🟢 Approver',
+    balance_updater: '🟣 Balance Updater',
+    viewer: '⚪ Viewer'
+  }
+  const roleBadge = document.getElementById('roleBadge')
+  if (roleBadge) roleBadge.textContent = roleLabels[invite.role] || invite.role
+
+  // Check if user already exists with this email
+  // We'll just show the accept form — Supabase will handle existing users
+  document.getElementById('inviteEmail').value = invite.email
+  document.getElementById('loginEmail').value = invite.email
+
+  showState('accept')
+}
+
+function showState(state) {
+  ;['stateLoading', 'stateInvalid', 'stateAccept', 'stateLogin', 'stateSuccess'].forEach(id => {
+    const el = document.getElementById(id)
+    if (el) el.style.display = 'none'
+  })
+  const target = document.getElementById('state' + state.charAt(0).toUpperCase() + state.slice(1))
+  if (target) target.style.display = 'block'
+}
+
+function showError(msg) {
+  const el = document.getElementById('msgError')
+  document.getElementById('msgErrorText').textContent = msg
+  el.classList.add('show')
+}
+function clearMsgs() {
+  document.querySelectorAll('.msg').forEach(m => m.classList.remove('show'))
+}
+
+async function doAccept() {
+  clearMsgs()
+  const name = document.getElementById('inviteName').value.trim()
+  const password = document.getElementById('invitePassword').value
+  if (!name) { showError('Please enter your full name.'); return }
+  if (password.length < 8) { showError('Password must be at least 8 characters.'); return }
+
+  const btn = document.getElementById('acceptBtn')
+  btn.disabled = true
+  btn.innerHTML = '<span class="spinner"></span>Creating account...'
+
+  const { data, error } = await sb.auth.signUp({
+    email: inviteRecord.email,
+    password,
+    options: { data: { full_name: name } }
+  })
+
+  if (error) {
+    // If user already exists, switch to login flow
+    if (error.message.includes('already registered')) {
+      showState('login')
+      return
+    }
+    showError(error.message)
+    btn.disabled = false; btn.innerHTML = 'Accept Invite & Create Account →'
+    return
+  }
+
+  // Create profile linked to org
+  await sb.from('profiles').insert({
+    id: data.user.id,
+    org_id: orgRecord.id,
+    full_name: name,
+    email: inviteRecord.email,
+    role: inviteRecord.role
+  })
+
+  // Mark invite accepted
+  await sb.from('invites').update({ accepted_at: new Date().toISOString() }).eq('id', inviteRecord.id)
+
+  document.getElementById('successOrgName').textContent = orgRecord.name
+  showState('success')
+}
+
+async function doLoginAccept() {
+  clearMsgs()
+  const password = document.getElementById('loginPassword').value
+  if (!password) { showError('Please enter your password.'); return }
+
+  const btn = document.getElementById('loginAcceptBtn')
+  btn.disabled = true
+  btn.innerHTML = '<span class="spinner"></span>Signing in...'
+
+  const { data, error } = await sb.auth.signInWithPassword({
+    email: inviteRecord.email,
+    password
+  })
+
+  if (error) {
+    showError('Incorrect password. Please try again.')
+    btn.disabled = false; btn.innerHTML = 'Sign In & Accept Invite →'
+    return
+  }
+
+  // Update profile to new org
+  await sb.from('profiles').upsert({
+    id: data.user.id,
+    org_id: orgRecord.id,
+    full_name: data.user.user_metadata?.full_name || inviteRecord.email,
+    email: inviteRecord.email,
+    role: inviteRecord.role
+  })
+
+  await sb.from('invites').update({ accepted_at: new Date().toISOString() }).eq('id', inviteRecord.id)
+
+  document.getElementById('successOrgName').textContent = orgRecord.name
+  showState('success')
+}
+
+init()
+</script>
+</body>
+</html>

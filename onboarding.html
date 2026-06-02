@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Appearances — Set Up Your Organisation</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2a;--teal:#008aab;--teal-light:#00b4d8;
+  --white:#fff;--off-white:#f4f6f8;--border:#e2e8f0;
+  --text:#1a2636;--muted:#64748b;--red:#dc2626;--green:#16a34a;
+  --radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.18)
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--off-white);
+  min-height:100vh;color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Header */
+.top-bar{
+  background:var(--navy);padding:0 24px;
+  display:flex;align-items:center;gap:12px;height:56px;
+}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+.logo-icon{
+  width:30px;height:30px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;
+}
+
+/* Progress */
+.progress-wrap{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.progress-inner{
+  max-width:680px;margin:0 auto;
+  display:flex;align-items:center;gap:0;padding:16px 0;
+}
+.progress-step{
+  display:flex;align-items:center;gap:8px;flex:1;
+}
+.progress-step:last-child{flex:0}
+.step-circle{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;
+  border:2px solid var(--border);color:var(--muted);
+  background:#fff;transition:all .3s;
+}
+.step-circle.active{border-color:var(--teal);color:var(--teal);background:#e0f5f9}
+.step-circle.done{border-color:var(--green);color:#fff;background:var(--green)}
+.step-label{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.step-label.active{color:var(--text)}
+.step-connector{flex:1;height:2px;background:var(--border);margin:0 8px;transition:background .3s}
+.step-connector.done{background:var(--green)}
+
+/* Main content */
+.main{max-width:680px;margin:0 auto;padding:32px 24px 80px}
+
+.step-pane{display:none}
+.step-pane.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.step-header{margin-bottom:28px}
+.step-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal);margin-bottom:6px}
+.step-title{font-size:24px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-.3px}
+.step-sub{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Cards */
+.card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px}
+.card-title-icon{width:28px;height:28px;border-radius:7px;background:#e0f5f9;
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+
+/* Form */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+@media(max-width:520px){.form-row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.field input,.field select{
+  padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  transition:all .15s;background:#fff;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,138,171,.1)}
+.field-hint{font-size:11px;color:var(--muted);margin-top:-3px}
+
+/* Colour picker row */
+.colour-row{display:flex;align-items:center;gap:10px}
+.colour-swatch{width:36px;height:36px;border-radius:8px;border:2px solid var(--border);cursor:pointer;flex-shrink:0}
+.colour-hex{flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text)}
+
+/* Stream label rows */
+.stream-row{
+  display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.stream-row:last-child{border-bottom:none}
+.stream-badge{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.stream-label-input{
+  flex:1;padding:8px 12px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:var(--text);
+  transition:border-color .15s;outline:none;
+}
+.stream-label-input:focus{border-color:var(--teal)}
+.stream-default{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* Buttons */
+.btn-row{display:flex;gap:12px;align-items:center;margin-top:28px}
+.btn-primary{
+  padding:13px 28px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  color:#fff;border:none;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .18s;
+  box-shadow:0 4px 16px rgba(0,138,171,.25);
+}
+.btn-primary:hover{opacity:.92;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-back{
+  padding:11px 20px;background:transparent;color:var(--muted);
+  border:1.5px solid var(--border);border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
+}
+.btn-back:hover{border-color:var(--text);color:var(--text)}
+.btn-skip{
+  padding:11px 20px;background:transparent;color:var(--muted);
+  border:none;font-family:'DM Sans',sans-serif;font-size:14px;cursor:pointer;
+  margin-left:auto;
+}
+.btn-skip:hover{color:var(--text)}
+
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Preview card */
+.preview-card{
+  background:linear-gradient(135deg,var(--navy),#1a3a52);
+  border-radius:12px;padding:20px;color:#fff;margin-bottom:16px;
+  display:flex;align-items:center;gap:14px;
+}
+.preview-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:20px;flex-shrink:0}
+.preview-org{font-size:16px;font-weight:800;margin-bottom:2px}
+.preview-detail{font-size:12px;color:rgba(255,255,255,.6)}
+
+/* Success */
+.success-wrap{text-align:center;padding:40px 20px}
+.success-icon{font-size:56px;margin-bottom:16px}
+.success-title{font-size:26px;font-weight:800;margin-bottom:8px;color:var(--text)}
+.success-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6;max-width:400px;margin-left:auto;margin-right:auto}
+
+.msg{padding:12px 14px;border-radius:9px;font-size:13px;font-weight:500;
+  margin-bottom:16px;display:none;align-items:flex-start;gap:8px;line-height:1.5}
+.msg.show{display:flex}
+.msg.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="top-bar">
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    Player Appearances
+  </div>
+  <div style="margin-left:auto;font-size:12px;color:rgba(255,255,255,.5)" id="userEmailDisplay"></div>
+</div>
+
+<!-- Progress bar -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-step">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">Organisation</div>
+    </div>
+    <div class="step-connector" id="conn1"></div>
+    <div class="progress-step">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">Squads</div>
+    </div>
+    <div class="step-connector" id="conn2"></div>
+    <div class="progress-step">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">Streams</div>
+    </div>
+    <div class="step-connector" id="conn3"></div>
+    <div class="progress-step">
+      <div class="step-circle" id="sc4">4</div>
+      <div class="step-label" id="sl4">Contacts</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="msg error" id="msgError">
+    <span>⚠️</span><span id="msgErrorText"></span>
+  </div>
+
+  <!-- ── STEP 1: Organisation details ── -->
+  <div class="step-pane active" id="step1">
+    <div class="step-header">
+      <div class="step-num">Step 1 of 4</div>
+      <div class="step-title">Tell us about your organisation</div>
+      <div class="step-sub">This sets up your workspace. You can change everything later in Settings.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">🏛️</div>Organisation Details</div>
+      <div class="form-row full">
+        <div class="field">
+          <label>Organisation / Club name *</label>
+          <input type="text" id="orgName" placeholder="e.g. Port Adelaide FC">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Sport</label>
+          <select id="orgSport">
+            <option value="AFL">AFL</option>
+            <option value="AFLW">AFLW</option>
+            <option value="NRL">NRL</option>
+            <option value="NBL">NBL</option>
+            <option value="A-League">A-League</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Country</label>
+          <select id="orgCountry">
+            <option value="Australia">Australia</option>
+            <option value="New Zealand">New Zealand</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Primary colour</label>
+          <div class="colour-row">
+            <input type="color" id="primaryColourPicker" class="colour-swatch" value="#008aab"
+              oninput="document.getElementById('primaryColourHex').value=this.value;updatePreview()">
+            <input type="text" id="primaryColourHex" class="colour-hex" value="#008aab" maxlength="7"
+              oninput="syncColour('primaryColourPicker',this.value)">
+          </div>
+        </div>
+        <div class="field">
+          <label>Secondary colour</label>
+          <div class="colour-row">
+            <input type="color" id="secondaryColourPicker" class="colour-swatch" value="#0d1b2a"
+              oninput="document.getElementById('secondaryColourHex').value=this.value;updatePreview()">
+            <input type="text" id="secondaryColourHex" class="colour-hex" value="#0d1b2a" maxlength="7"
+              oninput="syncColour('secondaryColourPicker',this.value)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live preview -->
+    <div class="preview-card" id="orgPreview">
+      <div class="preview-icon" id="previewIcon" style="background:#008aab">⚡</div>
+      <div>
+        <div class="preview-org" id="previewName">Your Organisation</div>
+        <div class="preview-detail">Player Appearances · Admin</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goStep(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: Squads ── -->
+  <div class="step-pane" id="step2">
+    <div class="step-header">
+      <div class="step-num">Step 2 of 4</div>
+      <div class="step-title">Set up your squads</div>
+      <div class="step-sub">Name your squads — most clubs have a Men's and Women's team. You can add more later.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">👥</div>Squad Labels</div>
+      <div class="form-row">
+        <div class="field">
+          <label>Squad A label</label>
+          <input type="text" id="squadALabel" value="Men's" placeholder="e.g. Men's, AFL, First Grade">
+          <div class="field-hint">Your primary / main squad</div>
+        </div>
+        <div class="field">
+          <label>Squad B label</label>
+          <input type="text" id="squadBLabel" value="Women's" placeholder="e.g. Women's, AFLW, Reserve">
+          <div class="field-hint">Your secondary squad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">📋</div>Contract Types</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">
+        What do you call your player contract types? In AFL these are typically ASA (Full) and CBA (Appearance Only).
+        Name them to match your sport.
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Full contract label</label>
+          <input type="text" id="contractFullLabel" value="Full ASA" placeholder="e.g. Full ASA, Full Contract">
+        </div>
+        <div class="field">
+          <label>Appearance only label</label>
+          <input type="text" id="contractAppLabel" value="Appearance Only" placeholder="e.g. CBA, Appearance Only">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="field">
+          <label>Balance field label</label>
+          <input type="text" id="balanceLabel" value="Contract Balance (%)" placeholder="e.g. ASA Balance, Contract %">
+          <div class="field-hint">What you call the remaining usage percentage for each player</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(1)">← Back</button>
+      <button class="btn-primary" onclick="goStep(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: Request streams ── -->
+  <div class="step-pane" id="step3">
+    <div class="step-header">
+      <div class="step-num">Step 3 of 4</div>
+      <div class="step-title">Name your request streams</div>
+      <div class="step-sub">
+        Player appearance requests are organised into streams — each with its own approver.
+        Name them to match how your organisation works.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">🔀</div>Request Streams</div>
+
+      <div class="stream-row">
+        <div class="stream-badge" style="background:#eff6ff">🛒</div>
+        <div style="flex:1">
+          <input class="stream-label-input" id="streamALabel" value="Retail" placeholder="Stream A name">
+        </div>
+        <div class="stream-default">Stream A</div>
+      </div>
+
+      <div class="stream-row">
+        <div class="stream-badge" style="background:#f0fdf4">💼</div>
+        <div style="flex:1">
+          <input class="stream-label-input" id="streamBLabel" value="Commercial" placeholder="Stream B name">
+        </div>
+        <div class="stream-default">Stream B</div>
+      </div>
+
+      <div class="stream-row">
+        <div class="stream-badge" style="background:#f5f3ff">✨</div>
+        <div style="flex:1">
+          <input class="stream-label-input" id="streamCLabel" value="Community" placeholder="Stream C name">
+        </div>
+        <div class="stream-default">Stream C</div>
+      </div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.6;background:var(--off-white);border-radius:8px;padding:10px 12px">
+        💡 You can leave unused streams blank — only active streams will appear in the app.
+        Approvers are assigned per stream in User Management.
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(2)">← Back</button>
+      <button class="btn-primary" onclick="goStep(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: Liaison contacts ── -->
+  <div class="step-pane" id="step4">
+    <div class="step-header">
+      <div class="step-num">Step 4 of 4</div>
+      <div class="step-title">Football department contacts</div>
+      <div class="step-sub">
+        Who does the app email when a request is approved and needs player confirmation?
+        You can set these per-request later too.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="card-title-icon">📧</div>Liaison Contacts</div>
+      <div class="form-row">
+        <div class="field">
+          <label id="liaisonANameLabel">Squad A contact name</label>
+          <input type="text" id="liaisonAName" placeholder="e.g. Trent">
+        </div>
+        <div class="field">
+          <label id="liaisonAEmailLabel">Squad A contact email</label>
+          <input type="email" id="liaisonAEmail" placeholder="trent@yourclub.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label id="liaisonBNameLabel">Squad B contact name</label>
+          <input type="text" id="liaisonBName" placeholder="e.g. Rachael">
+        </div>
+        <div class="field">
+          <label id="liaisonBEmailLabel">Squad B contact email</label>
+          <input type="email" id="liaisonBEmail" placeholder="rachael@yourclub.com">
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.6;background:var(--off-white);border-radius:8px;padding:10px 12px;margin-top:4px">
+        💡 These are the people who confirm player availability once a request is internally approved.
+        You can skip this and set them up later in Settings.
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goStep(3)">← Back</button>
+      <button class="btn-primary" id="finishBtn" onclick="finishOnboarding()">
+        Finish Setup →
+      </button>
+      <button class="btn-skip" onclick="finishOnboarding(true)">Skip for now</button>
+    </div>
+  </div>
+
+  <!-- ── DONE ── -->
+  <div class="step-pane" id="stepDone">
+    <div class="success-wrap">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">You're all set!</div>
+      <div class="success-sub">
+        Your organisation has been created. Head into the app to add your players,
+        set up availability, and start managing appearance requests.
+      </div>
+      <button class="btn-primary" style="width:auto;padding:14px 32px"
+        onclick="window.location.href='app.html'">
+        Go to Player Appearances →
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL = 'https://gcaanpxwhtadekwdfutu.supabase.co'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjYWFucHh3aHRhZGVrd2RmdXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzNzk5ODMsImV4cCI6MjA5NTk1NTk4M30.D1EZgWYkFY1FHF4GgSFofo4L4jNJ1Om6vVbyURFD560'
+const { createClient } = supabase
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+var currentStep = 1
+var currentUser = null
+var orgData = {}
+
+// ── Auth check ────────────────────────────────────────────
+async function init() {
+  const { data: { session } } = await sb.auth.getSession()
+  if (!session) { window.location.href = 'index.html'; return }
+  currentUser = session.user
+
+  // Check if already has org — redirect to app
+  const { data: profile } = await sb.from('profiles').select('org_id').eq('id', currentUser.id).single()
+  if (profile && profile.org_id) { window.location.href = 'app.html'; return }
+
+  // Show email
+  const emailEl = document.getElementById('userEmailDisplay')
+  if (emailEl) emailEl.textContent = currentUser.email
+
+  // Pre-fill from signup metadata
+  const meta = currentUser.user_metadata || {}
+  if (meta.org_name) document.getElementById('orgName').value = meta.org_name
+  if (meta.full_name) {}
+
+  // Also check localStorage fallback
+  const pendingOrg = localStorage.getItem('pa_pending_org')
+  if (pendingOrg && !meta.org_name) document.getElementById('orgName').value = pendingOrg
+
+  // Live preview
+  document.getElementById('orgName').addEventListener('input', updatePreview)
+  updatePreview()
+}
+init()
+
+// ── Preview ───────────────────────────────────────────────
+function updatePreview() {
+  const name = document.getElementById('orgName').value.trim() || 'Your Organisation'
+  const colour = document.getElementById('primaryColourPicker').value
+  document.getElementById('previewName').textContent = name
+  document.getElementById('previewIcon').style.background = colour
+}
+
+function syncColour(pickerId, hex) {
+  if (/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+    document.getElementById(pickerId).value = hex
+    updatePreview()
+  }
+}
+
+// ── Step navigation ───────────────────────────────────────
+function goStep(n) {
+  // Validate current step before advancing
+  if (n > currentStep && !validateStep(currentStep)) return
+
+  // Update progress UI
+  for (let i = 1; i <= 4; i++) {
+    const circle = document.getElementById('sc' + i)
+    const label = document.getElementById('sl' + i)
+    const conn = document.getElementById('conn' + i)
+    if (circle) {
+      circle.className = 'step-circle' + (i < n ? ' done' : i === n ? ' active' : '')
+      circle.textContent = i < n ? '✓' : i
+    }
+    if (label) label.className = 'step-label' + (i === n ? ' active' : '')
+    if (conn) conn.className = 'step-connector' + (i < n ? ' done' : '')
+  }
+
+  // Update liaison labels based on squad names
+  if (n === 4) {
+    const squadA = document.getElementById('squadALabel').value || 'Squad A'
+    const squadB = document.getElementById('squadBLabel').value || 'Squad B'
+    document.getElementById('liaisonANameLabel').textContent = squadA + ' contact name'
+    document.getElementById('liaisonAEmailLabel').textContent = squadA + ' contact email'
+    document.getElementById('liaisonBNameLabel').textContent = squadB + ' contact name'
+    document.getElementById('liaisonBEmailLabel').textContent = squadB + ' contact email'
+  }
+
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'))
+  document.getElementById('step' + n).classList.add('active')
+  currentStep = n
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+function validateStep(n) {
+  clearMsg()
+  if (n === 1) {
+    const name = document.getElementById('orgName').value.trim()
+    if (!name) { showError('Please enter your organisation name.'); return false }
+  }
+  return true
+}
+
+// ── Finish onboarding ─────────────────────────────────────
+async function finishOnboarding(skip = false) {
+  if (!skip && !validateStep(4)) return
+
+  const btn = document.getElementById('finishBtn')
+  btn.disabled = true
+  btn.innerHTML = '<span class="spinner"></span>Setting up...'
+
+  try {
+    const orgName = document.getElementById('orgName').value.trim()
+    const sport = document.getElementById('orgSport').value
+    const country = document.getElementById('orgCountry').value
+    const primaryColour = document.getElementById('primaryColourPicker').value
+    const secondaryColour = document.getElementById('secondaryColourPicker').value
+
+    // Generate slug from org name
+    const slug = orgName.toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      + '-' + Date.now().toString(36)
+
+    // 1. Create organisation
+    const { data: org, error: orgError } = await sb
+      .from('organisations')
+      .insert({
+        name: orgName,
+        slug,
+        sport,
+        country,
+        primary_colour: primaryColour,
+        secondary_colour: secondaryColour,
+      })
+      .select()
+      .single()
+
+    if (orgError) throw orgError
+
+    // 2. Create org settings
+    const { error: settingsError } = await sb
+      .from('org_settings')
+      .insert({
+        org_id: org.id,
+        squad_a_label: document.getElementById('squadALabel').value || "Men's",
+        squad_b_label: document.getElementById('squadBLabel').value || "Women's",
+        stream_a_label: document.getElementById('streamALabel').value || 'Retail',
+        stream_b_label: document.getElementById('streamBLabel').value || 'Commercial',
+        stream_c_label: document.getElementById('streamCLabel').value || 'Community',
+        contract_type_a_label: document.getElementById('contractFullLabel').value || 'Full Contract',
+        contract_type_b_label: document.getElementById('contractAppLabel').value || 'Appearance Only',
+        balance_label: document.getElementById('balanceLabel').value || 'Contract Balance (%)',
+        liaison_squad_a_name: document.getElementById('liaisonAName').value.trim() || null,
+        liaison_squad_a_email: document.getElementById('liaisonAEmail').value.trim() || null,
+        liaison_squad_b_name: document.getElementById('liaisonBName').value.trim() || null,
+        liaison_squad_b_email: document.getElementById('liaisonBEmail').value.trim() || null,
+      })
+
+    if (settingsError) throw settingsError
+
+    // 3. Create admin profile for current user
+    const meta = currentUser.user_metadata || {}
+    const fullName = meta.full_name || localStorage.getItem('pa_pending_name') || currentUser.email
+
+    const { error: profileError } = await sb
+      .from('profiles')
+      .insert({
+        id: currentUser.id,
+        org_id: org.id,
+        full_name: fullName,
+        email: currentUser.email,
+        role: 'admin',
+      })
+
+    if (profileError) throw profileError
+
+    // Clean up localStorage
+    localStorage.removeItem('pa_pending_org')
+    localStorage.removeItem('pa_pending_name')
+
+    // Show done
+    document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'))
+    document.getElementById('stepDone').classList.add('active')
+    // Update progress to all done
+    for (let i = 1; i <= 4; i++) {
+      const c = document.getElementById('sc' + i)
+      if (c) { c.className = 'step-circle done'; c.textContent = '✓' }
+      const conn = document.getElementById('conn' + i)
+      if (conn) conn.className = 'step-connector done'
+    }
+
+  } catch (err) {
+    console.error(err)
+    showError('Something went wrong: ' + (err.message || 'Please try again.'))
+    btn.disabled = false
+    btn.innerHTML = 'Finish Setup →'
+  }
+}
+
+function showError(msg) {
+  const el = document.getElementById('msgError')
+  document.getElementById('msgErrorText').textContent = msg
+  el.classList.add('show')
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function clearMsg() {
+  document.getElementById('msgError').classList.remove('show')
+}
+</script>
+</body>
+</html>

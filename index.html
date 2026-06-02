@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player Appearances — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0d1b2a;--navy2:#1a2e42;
+  --teal:#008aab;--teal-light:#00b4d8;
+  --white:#fff;--off-white:#f4f6f8;
+  --border:#e2e8f0;--text:#1a2636;--muted:#64748b;
+  --red:#dc2626;--green:#16a34a;
+  --radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.18)
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--navy);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Background texture */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,138,171,.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(0,180,216,.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(0,138,171,.06) 0%, transparent 40%);
+  pointer-events:none;
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+
+.page-wrap{
+  width:100%;max-width:440px;
+  position:relative;z-index:1;
+}
+
+/* Logo */
+.logo{
+  display:flex;align-items:center;gap:12px;
+  justify-content:center;
+  margin-bottom:36px;
+}
+.logo-icon{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 4px 16px rgba(0,138,171,.4);
+}
+.logo-text{
+  font-size:22px;font-weight:800;color:#fff;letter-spacing:-.4px;
+}
+.logo-text span{color:var(--teal-light)}
+
+/* Card */
+.card{
+  background:rgba(255,255,255,.97);
+  border-radius:18px;
+  padding:36px;
+  box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.1);
+}
+
+/* Tabs */
+.auth-tabs{
+  display:flex;
+  background:var(--off-white);
+  border-radius:10px;
+  padding:4px;
+  margin-bottom:28px;
+  gap:4px;
+}
+.auth-tab{
+  flex:1;padding:9px;
+  border:none;background:transparent;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  color:var(--muted);border-radius:7px;cursor:pointer;
+  transition:all .18s;
+}
+.auth-tab.active{
+  background:#fff;color:var(--navy);
+  box-shadow:0 1px 4px rgba(0,0,0,.1);
+}
+
+/* Form */
+.form-section{display:none}
+.form-section.active{display:block}
+
+.form-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+
+.field{margin-bottom:16px}
+.field label{
+  display:block;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.5px;
+  color:var(--muted);margin-bottom:6px;
+}
+.field input{
+  width:100%;padding:11px 14px;
+  border:1.5px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);
+  transition:all .15s;background:#fff;outline:none;
+}
+.field input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,138,171,.1)}
+.field input::placeholder{color:#94a3b8}
+
+.btn-primary{
+  width:100%;padding:13px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  color:#fff;border:none;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .18s;margin-top:4px;
+  box-shadow:0 4px 16px rgba(0,138,171,.3);
+}
+.btn-primary:hover{opacity:.92;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,138,171,.4)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.btn-secondary{
+  width:100%;padding:11px;
+  background:transparent;color:var(--teal);
+  border:1.5px solid var(--teal);border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all .15s;margin-top:8px;
+}
+.btn-secondary:hover{background:rgba(0,138,171,.06)}
+
+/* Error / success messages */
+.msg{
+  padding:12px 14px;border-radius:9px;
+  font-size:13px;font-weight:500;margin-bottom:16px;
+  display:none;align-items:flex-start;gap:8px;line-height:1.5;
+}
+.msg.show{display:flex}
+.msg.error{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.success{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.msg.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
+.msg-icon{flex-shrink:0;font-size:15px}
+
+/* Divider */
+.divider{
+  display:flex;align-items:center;gap:12px;
+  margin:20px 0;color:var(--muted);font-size:12px;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* Forgot password link */
+.forgot-link{
+  display:block;text-align:right;
+  font-size:12px;color:var(--teal);font-weight:500;
+  margin-top:-10px;margin-bottom:16px;cursor:pointer;
+  text-decoration:none;
+}
+.forgot-link:hover{text-decoration:underline}
+
+/* Reset password section */
+.back-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--muted);cursor:pointer;margin-bottom:20px;
+  background:none;border:none;font-family:'DM Sans',sans-serif;
+  padding:0;transition:color .15s;
+}
+.back-link:hover{color:var(--text)}
+
+/* Loading spinner */
+.spinner{
+  width:18px;height:18px;
+  border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:inline-block;vertical-align:middle;margin-right:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Footer */
+.auth-footer{
+  text-align:center;margin-top:20px;
+  font-size:12px;color:rgba(255,255,255,.4);
+  line-height:1.6;
+}
+.auth-footer a{color:rgba(255,255,255,.6);text-decoration:none}
+.auth-footer a:hover{color:#fff}
+
+/* Password strength */
+.pwd-strength{margin-top:6px;display:none}
+.pwd-strength.show{display:block}
+.pwd-strength-bar{height:3px;border-radius:2px;background:var(--border);overflow:hidden;margin-bottom:4px}
+.pwd-strength-fill{height:100%;border-radius:2px;transition:all .3s;width:0}
+.pwd-strength-label{font-size:11px;color:var(--muted)}
+
+/* Org name field only shows on signup */
+#signupOrgField{display:none}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- Logo -->
+  <div class="logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">Player <span>Appearances</span></div>
+  </div>
+
+  <!-- Auth card -->
+  <div class="card">
+
+    <!-- Tab switcher -->
+    <div class="auth-tabs" id="authTabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchAuthTab('signup')">Create Account</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="msg error" id="msgError">
+      <span class="msg-icon">⚠️</span>
+      <span id="msgErrorText"></span>
+    </div>
+    <div class="msg success" id="msgSuccess">
+      <span class="msg-icon">✅</span>
+      <span id="msgSuccessText"></span>
+    </div>
+    <div class="msg info" id="msgInfo">
+      <span class="msg-icon">ℹ️</span>
+      <span id="msgInfoText"></span>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form-section active" id="sectionLogin">
+      <div class="form-title">Welcome back</div>
+      <div class="form-sub">Sign in to your organisation's account</div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="loginEmail" placeholder="you@yourclub.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+
+      <a class="forgot-link" onclick="switchSection('reset')">Forgot password?</a>
+
+      <button class="btn-primary" id="loginBtn" onclick="doLogin()">Sign In</button>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="form-section" id="sectionSignup">
+      <div class="form-title">Create your account</div>
+      <div class="form-sub">Set up Player Appearances for your organisation</div>
+
+      <div class="field" id="signupOrgField">
+        <label>Organisation / Club name <span style="color:var(--red)">*</span></label>
+        <input type="text" id="signupOrg" placeholder="e.g. Port Adelaide FC">
+      </div>
+      <div class="field">
+        <label>Your full name <span style="color:var(--red)">*</span></label>
+        <input type="text" id="signupName" placeholder="e.g. Georgie Morris">
+      </div>
+      <div class="field">
+        <label>Email address <span style="color:var(--red)">*</span></label>
+        <input type="email" id="signupEmail" placeholder="you@yourclub.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>Password <span style="color:var(--red)">*</span></label>
+        <input type="password" id="signupPassword" placeholder="Min. 8 characters"
+          autocomplete="new-password" oninput="checkPwdStrength(this.value)">
+        <div class="pwd-strength" id="pwdStrength">
+          <div class="pwd-strength-bar">
+            <div class="pwd-strength-fill" id="pwdStrengthFill"></div>
+          </div>
+          <div class="pwd-strength-label" id="pwdStrengthLabel"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="signupBtn" onclick="doSignup()">Create Account →</button>
+    </div>
+
+    <!-- RESET PASSWORD -->
+    <div class="form-section" id="sectionReset">
+      <button class="back-link" onclick="switchSection('login')">← Back to sign in</button>
+      <div class="form-title">Reset your password</div>
+      <div class="form-sub">We'll send a reset link to your email address</div>
+
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="resetEmail" placeholder="you@yourclub.com">
+      </div>
+
+      <button class="btn-primary" id="resetBtn" onclick="doReset()">Send Reset Link</button>
+    </div>
+
+    <!-- CONFIRM EMAIL -->
+    <div class="form-section" id="sectionConfirm">
+      <div style="text-align:center;padding:16px 0">
+        <div style="font-size:48px;margin-bottom:16px">📬</div>
+        <div class="form-title" style="text-align:center">Check your email</div>
+        <div class="form-sub" style="text-align:center;margin-bottom:24px">
+          We've sent a confirmation link to <strong id="confirmEmailDisplay"></strong>.
+          Click the link to activate your account, then come back here to sign in.
+        </div>
+        <button class="btn-secondary" onclick="switchAuthTab('login')">Back to Sign In</button>
+        <div style="margin-top:14px;font-size:12px;color:var(--muted)">
+          Didn't get it? Check your spam folder or
+          <span style="color:var(--teal);cursor:pointer" onclick="resendConfirm()">resend the email</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="auth-footer">
+    Player Appearances · Built for sports organisations<br>
+    <a href="mailto:support@playerappearances.com">support@playerappearances.com</a>
+  </div>
+
+</div>
+
+<script>
+// ── Supabase init ──────────────────────────────────────────
+const SUPABASE_URL = 'https://gcaanpxwhtadekwdfutu.supabase.co'
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjYWFucHh3aHRhZGVrd2RmdXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAzNzk5ODMsImV4cCI6MjA5NTk1NTk4M30.D1EZgWYkFY1FHF4GgSFofo4L4jNJ1Om6vVbyURFD560'
+const { createClient } = supabase
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+// ── Check if already logged in ────────────────────────────
+async function checkSession() {
+  const { data: { session } } = await sb.auth.getSession()
+  if (session) {
+    await redirectAfterLogin(session.user)
+  }
+}
+checkSession()
+
+// ── Listen for auth state changes (e.g. email confirm) ────
+sb.auth.onAuthStateChange(async (event, session) => {
+  if (event === 'SIGNED_IN' && session) {
+    await redirectAfterLogin(session.user)
+  }
+})
+
+// ── Redirect logic ────────────────────────────────────────
+async function redirectAfterLogin(user) {
+  // Check if user has a profile (i.e. belongs to an org)
+  const { data: profile } = await sb
+    .from('profiles')
+    .select('org_id, role')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile || !profile.org_id) {
+    // New user — needs to set up their org
+    window.location.href = 'onboarding.html'
+  } else {
+    // Existing user — go to app
+    window.location.href = 'app.html'
+  }
+}
+
+// ── Tab switching ─────────────────────────────────────────
+function switchAuthTab(tab) {
+  clearMsgs()
+  document.querySelectorAll('.auth-tab').forEach((t, i) => {
+    t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'signup' && i === 1))
+  })
+  if (tab === 'login') {
+    switchSection('login')
+    document.getElementById('signupOrgField').style.display = 'none'
+  } else {
+    switchSection('signup')
+    document.getElementById('signupOrgField').style.display = 'block'
+  }
+}
+
+function switchSection(section) {
+  clearMsgs()
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'))
+  document.getElementById('section' + section.charAt(0).toUpperCase() + section.slice(1)).classList.add('active')
+}
+
+// ── Messages ──────────────────────────────────────────────
+function showMsg(type, text) {
+  clearMsgs()
+  const el = document.getElementById('msg' + type.charAt(0).toUpperCase() + type.slice(1))
+  const textEl = document.getElementById('msg' + type.charAt(0).toUpperCase() + type.slice(1) + 'Text')
+  if (el && textEl) { textEl.textContent = text; el.classList.add('show') }
+}
+function clearMsgs() {
+  document.querySelectorAll('.msg').forEach(m => m.classList.remove('show'))
+}
+
+// ── Loading state ─────────────────────────────────────────
+function setLoading(btnId, loading, text) {
+  const btn = document.getElementById(btnId)
+  if (!btn) return
+  btn.disabled = loading
+  btn.innerHTML = loading ? `<span class="spinner"></span>${text || 'Please wait...'}` : (btn.dataset.origText || btn.textContent)
+  if (!loading && !btn.dataset.origText) btn.dataset.origText = text
+}
+
+// ── LOGIN ─────────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim()
+  const password = document.getElementById('loginPassword').value
+  if (!email || !password) { showMsg('error', 'Please enter your email and password.'); return }
+
+  setLoading('loginBtn', true, 'Signing in...')
+  const { error } = await sb.auth.signInWithPassword({ email, password })
+  setLoading('loginBtn', false, 'Sign In')
+
+  if (error) {
+    if (error.message.includes('Invalid login')) showMsg('error', 'Incorrect email or password. Please try again.')
+    else if (error.message.includes('Email not confirmed')) showMsg('info', 'Please confirm your email address first. Check your inbox.')
+    else showMsg('error', error.message)
+  }
+  // Redirect handled by onAuthStateChange
+}
+
+// ── SIGN UP ───────────────────────────────────────────────
+async function doSignup() {
+  const orgName = document.getElementById('signupOrg').value.trim()
+  const fullName = document.getElementById('signupName').value.trim()
+  const email = document.getElementById('signupEmail').value.trim()
+  const password = document.getElementById('signupPassword').value
+
+  if (!orgName) { showMsg('error', 'Please enter your organisation name.'); return }
+  if (!fullName) { showMsg('error', 'Please enter your full name.'); return }
+  if (!email) { showMsg('error', 'Please enter your email address.'); return }
+  if (password.length < 8) { showMsg('error', 'Password must be at least 8 characters.'); return }
+
+  setLoading('signupBtn', true, 'Creating account...')
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: fullName,
+        org_name: orgName
+      }
+    }
+  })
+
+  setLoading('signupBtn', false, 'Create Account →')
+
+  if (error) {
+    if (error.message.includes('already registered')) showMsg('error', 'An account with this email already exists. Try signing in instead.')
+    else showMsg('error', error.message)
+    return
+  }
+
+  // Store org name for onboarding (in case they confirm later)
+  localStorage.setItem('pa_pending_org', orgName)
+  localStorage.setItem('pa_pending_name', fullName)
+
+  document.getElementById('confirmEmailDisplay').textContent = email
+  switchSection('confirm')
+}
+
+// ── RESET PASSWORD ────────────────────────────────────────
+async function doReset() {
+  const email = document.getElementById('resetEmail').value.trim()
+  if (!email) { showMsg('error', 'Please enter your email address.'); return }
+
+  setLoading('resetBtn', true, 'Sending link...')
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin + '/index.html'
+  })
+  setLoading('resetBtn', false, 'Send Reset Link')
+
+  if (error) { showMsg('error', error.message); return }
+  showMsg('success', 'Reset link sent! Check your email inbox.')
+}
+
+// ── RESEND CONFIRM ────────────────────────────────────────
+async function resendConfirm() {
+  const email = document.getElementById('confirmEmailDisplay').textContent
+  if (!email) return
+  await sb.auth.resend({ type: 'signup', email })
+  showMsg('info', 'Confirmation email resent — check your inbox.')
+}
+
+// ── PASSWORD STRENGTH ─────────────────────────────────────
+function checkPwdStrength(pwd) {
+  const el = document.getElementById('pwdStrength')
+  const fill = document.getElementById('pwdStrengthFill')
+  const label = document.getElementById('pwdStrengthLabel')
+  if (!pwd) { el.classList.remove('show'); return }
+  el.classList.add('show')
+
+  let score = 0
+  if (pwd.length >= 8) score++
+  if (pwd.length >= 12) score++
+  if (/[A-Z]/.test(pwd)) score++
+  if (/[0-9]/.test(pwd)) score++
+  if (/[^A-Za-z0-9]/.test(pwd)) score++
+
+  const levels = [
+    { pct: '20%', color: '#ef4444', text: 'Too short' },
+    { pct: '40%', color: '#f97316', text: 'Weak' },
+    { pct: '60%', color: '#eab308', text: 'Fair' },
+    { pct: '80%', color: '#22c55e', text: 'Good' },
+    { pct: '100%', color: '#16a34a', text: 'Strong' }
+  ]
+  const level = levels[Math.min(score - 1, 4)] || levels[0]
+  fill.style.width = level.pct
+  fill.style.background = level.color
+  label.textContent = level.text
+  label.style.color = level.color
+}
+</script>
+</body>
+</html>
